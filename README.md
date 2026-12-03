@@ -22,6 +22,10 @@
 > ### 🚀 Live app → **[documind-aviral.streamlit.app](https://documind-aviral.streamlit.app/)**
 > Open it in your browser, no install needed.
 
+[![DocuMind answering a question about India's budget, with page-level sources](assets/screenshot.png)](https://documind-aviral.streamlit.app/)
+
+<sub>Asked: <i>"How much is capital expenditure in 2026-27 compared to 2025-26?"</i> → ₹11.2 lakh crore → ₹12.2 lakh crore, with the exact source passages.</sub>
+
 ---
 
 ## ✨ What it does
