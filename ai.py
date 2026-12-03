@@ -20,16 +20,27 @@ def make_client(key):
     return genai.Client(api_key=key, http_options=opts)
 
 
-def embed(client, texts, batch=50):
-    """Text -> unit-length vectors (so a dot product is the cosine similarity)."""
+def embed(client, texts, batch=20):
+    """Text -> unit-length vectors (so a dot product is the cosine similarity).
+    The free Gemini tier limits requests per minute, so on a rate-limit error
+    it waits and tries again instead of giving up."""
+    import time
     from google.genai import types
     out = []
     for i in range(0, len(texts), batch):
-        res = client.models.embed_content(
-            model=EMBED_MODEL,
-            contents=texts[i:i + batch],
-            config=types.EmbedContentConfig(output_dimensionality=EMBED_SIZE),
-        )
+        for attempt in range(4):
+            try:
+                res = client.models.embed_content(
+                    model=EMBED_MODEL,
+                    contents=texts[i:i + batch],
+                    config=types.EmbedContentConfig(output_dimensionality=EMBED_SIZE),
+                )
+                break
+            except Exception as e:
+                busy = "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e)
+                if not busy or attempt == 3:
+                    raise
+                time.sleep(15 * (attempt + 1))
         out.extend(e.values for e in res.embeddings)
     v = np.array(out, dtype=np.float32)
     return v / np.linalg.norm(v, axis=1, keepdims=True)

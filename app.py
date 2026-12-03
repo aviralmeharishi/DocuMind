@@ -23,6 +23,12 @@ def get_client(key):
     return ai.make_client(key)
 
 
+@st.cache_data(show_spinner=False, max_entries=20)
+def embed_cached(texts):
+    # keyed by the text itself, so the same documents are only embedded once
+    return ai.embed(client, list(texts))
+
+
 @st.cache_data(show_spinner=False)
 def read_cached(name, data):
     return read_file(name, data)
@@ -53,9 +59,9 @@ def build(files):
     if client and chunks:
         bar.progress(0.6, f"Understanding {len(chunks)} chunks...")
         try:
-            s.vectors = ai.embed(client, [c["text"] for c in chunks])
+            s.vectors = embed_cached(tuple(c["text"] for c in chunks))
         except Exception as e:
-            st.warning(f"Meaning search is off for now ({type(e).__name__}); keyword search still works.")
+            st.warning(f"Meaning search is off for now ({type(e).__name__}: {str(e)[:200]}). Keyword search still works.")
     bar.empty()
 
 
