@@ -4,6 +4,8 @@
 
 **Chat with your documents. Every answer points to the exact page it came from.**
 
+### 🚀 Live app: [documind-aviral.streamlit.app](https://documind-aviral.streamlit.app/)
+
 <a href="https://documind-aviral.streamlit.app/"><img src="https://img.shields.io/badge/▶%20Try%20the%20live%20app-documind--aviral.streamlit.app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Try the live app"></a>
 
 <br><br>
@@ -15,6 +17,10 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 
 </div>
+
+> [!TIP]
+> ### 🚀 Live app → **[documind-aviral.streamlit.app](https://documind-aviral.streamlit.app/)**
+> Open it in your browser, no install needed.
 
 ---
 
