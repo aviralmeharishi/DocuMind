@@ -4,7 +4,7 @@
 
 **Chat with your documents. Every answer points to the exact page it came from.**
 
-<a href="https://documind-ai.streamlit.app/"><img src="https://img.shields.io/badge/▶%20Try%20the%20live%20app-documind--ai.streamlit.app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Try the live app"></a>
+<a href="https://documind-aviral.streamlit.app/"><img src="https://img.shields.io/badge/▶%20Try%20the%20live%20app-documind--aviral.streamlit.app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Try the live app"></a>
 
 <br><br>
 
