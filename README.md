@@ -8,6 +8,8 @@
 
 <a href="https://documind-aviral.streamlit.app/"><img src="https://img.shields.io/badge/▶%20Try%20the%20live%20app-documind--aviral.streamlit.app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Try the live app"></a>
 
+<sub>Free hosting puts the app to sleep when nobody uses it. If you see a "Zzzz" page, click the button and it is back in about a minute.</sub>
+
 <br><br>
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
