@@ -2,6 +2,7 @@
 # Page numbers are kept so every answer can point to the exact page it came from.
 
 import io
+import re
 
 import pdfplumber
 from PIL import Image
@@ -29,6 +30,8 @@ def read_pdf(name, data):
             # a scanned page has (almost) no text layer, so read it with OCR
             if len(text.strip()) < 20:
                 text = ocr(page.to_image(resolution=200).original)
+            # Indian govt PDFs draw ₹ with an old "Rupee" font that comes out as ` (as in "` 12 lakh")
+            text = re.sub(r"`\s?(?=\d)", "₹", text)
             pages.append({"file": name, "page": n, "text": text})
     return pages
 
